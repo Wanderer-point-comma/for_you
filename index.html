@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d1727">
+<meta name="description" content="Интерактивная открытка ко дню рождения.">
+<title>С днём рождения, Дурик ✦</title>
+<style>
+:root{--ink:#fff3eb;--muted:#dec8d0;--gold:#f9d8ac;--pink:#dda0b4;--line:#ffe8db22}
+*{box-sizing:border-box}html{min-height:100%;scroll-behavior:smooth}body{margin:0;min-height:100dvh;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:#1d1727;isolation:isolate;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 7% 3%,#70445b 0,transparent 44%),radial-gradient(ellipse at 88% 20%,#4e385f 0,transparent 48%),radial-gradient(ellipse at 48% 110%,#52303e 0,transparent 55%),linear-gradient(145deg,#20192c,#171421 60%,#231927)}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}.speck{position:absolute;border-radius:50%;background:#ffe2b9;opacity:var(--o);width:var(--s);height:var(--s);box-shadow:0 0 8px #ffdbab90;animation:twinkle var(--d) ease-in-out infinite alternate}
+@keyframes twinkle{0%{opacity:calc(var(--o)*.25);transform:scale(.8)}100%{opacity:var(--o);transform:scale(1.2)}}
+.shell{max-width:1080px;margin:0 auto;padding:22px clamp(18px,4vw,50px) 24px;min-height:100dvh;display:flex;flex-direction:column}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:7px 0 20px}.wordmark{color:var(--gold);font:italic 25px/1 Georgia,serif;letter-spacing:-.04em}.wordmark span{font:18px/1 system-ui;margin-left:4px}
+.sound{border:1px solid var(--line);background:#fff1;color:var(--ink);border-radius:999px;padding:9px 14px;cursor:pointer;font:500 12px system-ui;display:flex;align-items:center;gap:8px}
+.sound-icon{font-size:15px;color:var(--gold);width:16px;text-align:center}.sound[aria-pressed="true"] .sound-icon{animation:breathe 2s ease-in-out infinite}.sound[aria-pressed="true"]{border-color:#d9b77f80;background:#f7d8a919}
+.frame{width:100%;margin:auto 0;position:relative;border:1px solid var(--line);border-radius:32px;background:linear-gradient(140deg,#4a31476e,#271e33ed);box-shadow:0 32px 90px #0a06106e;overflow:hidden}
+.frame:after{content:"";position:absolute;border:1px solid #fff1;inset:8px;border-radius:24px;z-index:0;pointer-events:none}
+.scene{position:relative;z-index:1;padding:clamp(32px,4.5vw,54px);min-height:490px}.scene[hidden]{display:none!important}.scene:not([hidden]){animation:enter .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,65px);min-height:400px}.copy{min-width:0}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:var(--gold);font-weight:650;margin:0 0 15px}
+h1,h2{font:400 clamp(40px,5.8vw,70px)/1.02 Georgia,serif;letter-spacing:-.045em;margin:0 0 18px;text-wrap:balance}h2{font-size:clamp(34px,4.7vw,58px);line-height:1.06}.accent{color:var(--gold);font-style:italic}.lead{color:var(--muted);font-size:clamp(15px,1.7vw,18px);line-height:1.65;margin:0 0 24px;max-width:38ch}
+.btn{border:0;border-radius:99px;padding:15px 25px;background:linear-gradient(135deg,#f9dfb9,#d892a6);color:#3a2330;font:650 15px/1.35 system-ui;cursor:pointer;box-shadow:0 11px 30px #150e1d70;min-height:52px;display:inline-flex;justify-content:center;align-items:center;gap:12px;text-align:center;transition:transform .2s,box-shadow .2s,opacity .2s}.btn:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 15px 35px #140a1b90}.btn:active:not(:disabled){transform:translateY(1px)}.btn:disabled{opacity:.42;cursor:not-allowed}.btn[hidden]{display:none}
+:focus-visible{outline:3px solid #ffdf9d;outline-offset:4px}h1:focus,h2:focus{outline:none}.quiet,.back{background:none;border:0;color:var(--muted);padding:10px 3px;font:500 13px system-ui;cursor:pointer}.quiet{text-decoration:underline;text-underline-offset:4px}
+.art{display:grid;place-items:center;position:relative;width:100%;min-height:300px}.moon-scene{aspect-ratio:1;max-width:390px;margin:auto}.moon{width:67%;aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 35% 27%,#fff4d8,#f2c6a3 61%,#cd7797 100%);box-shadow:0 0 70px #f5b7ac42,inset -12px -14px 38px #6a285b40}
+.moon:before,.moon:after{content:"";position:absolute;inset:-23%;border:1px solid #f5d8ab44;border-radius:50%}.moon:after{inset:-35%;border-color:#f5d8ab1c}.moon-heart{font:400 clamp(60px,12vw,147px)/1 Georgia,serif;color:#b36a83;text-shadow:0 4px 16px #752d6630;animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.075)}}.orbit-spark{position:absolute;color:var(--gold);font-size:28px;filter:drop-shadow(0 0 8px #ffd1abbb);animation:float 4s ease-in-out infinite}.o1{top:7%;right:21%}.o2{bottom:13%;left:11%;font-size:17px;animation-delay:-1s}.o3{right:4%;bottom:28%;font-size:15px;animation-delay:-2s}@keyframes float{50%{transform:translateY(-8px)}}
+.nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;color:var(--muted);padding:12px 4px 0;gap:15px}.back:disabled{visibility:hidden}.stepper{display:flex;gap:8px;align-items:center}.stepper i{width:8px;height:8px;background:#fff2;border-radius:99px;transition:width .4s,background .25s}.stepper i.done{background:#e4b2a97a}.stepper i.current{width:25px;background:var(--gold)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.envelope-art{perspective:900px;aspect-ratio:1;max-width:350px;margin:auto}.envelope-button{border:0;cursor:pointer;background:transparent;color:inherit;width:100%;aspect-ratio:1;display:grid;place-items:center;padding:0}.envelope{position:relative;width:87%;height:54%;background:#bb8090;border-radius:9px;box-shadow:0 30px 45px #09050d55;perspective:700px;transform:rotate(-5deg);transition:transform .4s}.envelope-button:hover .envelope{transform:rotate(-2deg) translateY(-3px)}
+.letter-slip{width:85%;height:83%;background:#fff1dc;position:absolute;left:7.5%;top:5%;border-radius:6px;color:#9e596f;font:italic 26px Georgia,serif;display:grid;place-items:center;box-shadow:0 2px 8px #3a173f22;z-index:1;transition:transform .75s cubic-bezier(.1,.8,.2,1)}.flap{position:absolute;inset:0;background:#eab1b4;z-index:3;clip-path:polygon(0 0,100% 0,50% 68%);transform-origin:center top;transition:transform .65s;border-radius:8px}.pocket{position:absolute;inset:0;background:linear-gradient(150deg,#edbac0,#d28da7);clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%);border-radius:8px;z-index:2}
+.seal{position:absolute;width:23%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 25%,#b86783,#803b5a);left:38.5%;top:40%;z-index:4;display:grid;place-items:center;font:32px Georgia,serif;color:#f8d3b4;box-shadow:0 4px 10px #5a203d66;transition:opacity .35s,transform .35s}.envelope-art.open .flap{transform:rotateX(180deg);z-index:0}.envelope-art.open .seal{opacity:0;transform:scale(.85)}.envelope-art.open .letter-slip{transform:translateY(-42%) rotate(3deg)}.envelope-art.open .envelope-button{cursor:default}
+.letter-text{color:#f5d5d9;display:none;margin-top:15px}.letter-text p{margin:0 0 14px}.letter-text strong{color:var(--gold);font-weight:600}.letter-text.show{display:block;animation:enter .6s both}.letter-prompt[hidden]{display:none}
+.constellation{width:100%;max-width:395px;aspect-ratio:1.05;margin:auto;position:relative;isolation:isolate;border:1px solid #efcba126;border-radius:50%;background:radial-gradient(ellipse at center,#f4c0bb16,transparent 72%)}.constellation:before{content:"";position:absolute;inset:8%;border:1px dashed #e9bdaa26;border-radius:50%}.star{position:absolute;z-index:2;transform:translate(-50%,-50%);width:56px;height:56px;border:1px solid #f5d7a42b;border-radius:50%;background:#351f3a;color:#fdddbb;font:26px/1 Georgia,serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 20px #fbd4ab16;transition:background .4s,box-shadow .4s,scale .3s;animation:glow 2.8s ease-in-out infinite alternate}.star:hover{scale:1.1}.star.found{color:#623a5b;background:#ffe0b3;box-shadow:0 0 25px #ffd9aeb0;border-color:transparent;animation:none}@keyframes glow{to{box-shadow:0 0 20px #ffd7ae57}}
+.connection{height:1px;background:linear-gradient(90deg,#ffdcaa80,#efafc9a0);transform-origin:0 50%;position:absolute;opacity:0;transition:opacity .5s;z-index:1}.connection.visible{opacity:1}.star-message{min-height:4em;color:var(--gold);font:italic clamp(20px,2.8vw,30px)/1.3 Georgia,serif;text-wrap:balance;margin:13px 0 18px}.counter{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:10px;margin-bottom:18px}.meter{height:4px;width:84px;border-radius:6px;background:#fff2;overflow:hidden}.meter>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#d98fa5,#ffe0b3);transition:width .4s}
+.cake-art{max-width:360px;aspect-ratio:1;margin:auto;min-height:300px}.cake{width:80%;height:58%;position:relative;transform:translateY(17%)}.cake-glow{position:absolute;inset:-60% -16% 0;border-radius:50%;background:radial-gradient(ellipse,#ffd2a327,transparent 70%);transition:opacity .5s;z-index:-1}.cake.out .cake-glow{opacity:0}.cake-plate{background:linear-gradient(180deg,#e0afae,#9f6a87);position:absolute;width:110%;height:8%;bottom:5%;left:-5%;border-radius:50%;box-shadow:0 12px 25px #09060e51}.cake-base{position:absolute;width:100%;height:65%;bottom:9%;background:linear-gradient(90deg,#b76b88,#d58fa6 45%,#a75b82);border-radius:50% / 20px;overflow:hidden;box-shadow:0 12px 18px #220f2a40}.cake-base:before{content:"";position:absolute;inset:43% 0 auto;height:16%;background:#f8cfbf99}.cake-top{position:absolute;width:100%;height:31%;bottom:56%;background:radial-gradient(ellipse at 45% 40%,#ffe2c8,#edb2b7);border-radius:50%;z-index:2;box-shadow:0 7px 0 #ffe0cb61}.drip{position:absolute;border-radius:0 0 50% 50%;background:#f6c7c2;width:10%;height:20%;z-index:3;bottom:43%}.drip:nth-of-type(3n){height:13%;bottom:51%}.cake-heart{position:absolute;left:0;right:0;bottom:22%;z-index:4;text-align:center;color:#ffd8c6;font:36px/1 Georgia,serif;letter-spacing:-2px}
+.candles{position:absolute;left:12%;right:12%;bottom:76%;display:flex;justify-content:space-between;align-items:flex-end;z-index:5;height:60%}.candle{width:12%;height:70%;position:relative;background:repeating-linear-gradient(145deg,#f9dbc1 0 7px,#ce89a1 7px 15px);border:0;border-radius:6px 6px 2px 2px;cursor:pointer;box-shadow:4px 0 6px #6e395c22}.candle:nth-child(even){height:85%}.wick{position:absolute;width:2px;height:8px;left:calc(50% - 1px);top:-7px;background:#653f4f}.flame{display:block;position:absolute;width:84%;height:33px;bottom:calc(100% + 3px);left:8%;border-radius:50% 50% 50% 50% / 70% 70% 30% 30%;transform-origin:50% 80%;background:radial-gradient(ellipse at 50% 75%,#fff6d1 5%,#ffd480 42%,#f39370 90%);filter:drop-shadow(0 0 11px #ffcb82);animation:flicker .22s ease-in-out infinite alternate;transition:opacity .35s,scale .35s}.candle.out .flame{opacity:0;scale:.1;animation:none}@keyframes flicker{from{transform:rotate(-6deg) scale(.95,1.04)}to{transform:rotate(7deg) scale(1.05,.95)}}.cake-caption{color:var(--muted);font-size:13px;margin:12px 0 19px;min-height:20px}
+.final{text-align:center;display:grid;place-items:center;min-height:520px}.final-inner{max-width:710px}.final-icon{color:var(--gold);font:76px/.9 Georgia,serif;margin:0 auto 25px;text-shadow:0 0 36px #f0a4b397;animation:breathe 3.5s ease-in-out infinite}.final h2{font-size:clamp(44px,7.5vw,83px)}.final .lead{max-width:45ch;margin:0 auto 20px}.signature{color:var(--gold);font:italic 23px/1.5 Georgia,serif;margin:25px 0 28px}.final-actions{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.particle{position:fixed;z-index:30;pointer-events:none;font-size:var(--s);top:var(--top);left:var(--left);color:var(--color);animation:scatter var(--dur) cubic-bezier(.12,.5,.4,1) forwards;text-shadow:0 0 10px #f5caaf50}@keyframes scatter{0%{transform:translate(-50%,-50%) scale(0);opacity:0}12%{opacity:1}65%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(.7);opacity:0}}.toast{position:fixed;z-index:50;bottom:28px;left:50%;transform:translate(-50%,18px);opacity:0;padding:11px 18px;border-radius:50px;background:#fff0df;color:#6d3f5e;font-size:13px;font-weight:600;box-shadow:0 8px 24px #170c244f;pointer-events:none;transition:.3s;text-align:center;width:max-content;max-width:calc(100% - 28px)}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:690px){.shell{padding:13px 13px 16px}.mast{padding:6px 5px 14px}.wordmark{font-size:22px}.frame{border-radius:25px;margin:auto 0}.frame:after{inset:6px;border-radius:19px}.scene{padding:28px 24px 31px;min-height:auto}.grid{grid-template-columns:1fr;min-height:0;gap:10px}.copy{text-align:center}.art{min-height:220px;order:-1}.moon-scene{width:min(76%,290px);min-height:220px}.copy .lead{margin:0 auto 21px;max-width:34ch}.eyebrow{font-size:10px;margin:0 0 12px}h1{font-size:clamp(40px,10vw,53px);margin-bottom:17px}h2{font-size:clamp(34px,8.5vw,47px);margin-bottom:15px}.btn{width:100%}.nav{min-height:48px;padding:6px 5px 0}.envelope-art{width:77%;min-height:220px}.letter-text{font-size:15px;text-align:left;margin-top:8px}.constellation{width:86%;max-width:295px;margin-bottom:10px}.star{width:48px;height:48px;font-size:24px}.star-message{min-height:3.1em;margin:8px 0 16px}.counter{justify-content:center;margin-bottom:12px}.cake-art{width:80%;min-height:230px}.cake-caption{margin:4px 0 16px}.final{min-height:450px;padding:40px 23px}.final-icon{font-size:60px}.final h2{font-size:clamp(42px,10vw,62px)}.signature{margin:19px 0 22px}.final-actions{flex-direction:column;align-items:stretch}}
+@media(max-width:365px){.scene{padding:24px 18px}.art,.moon-scene,.envelope-art{min-height:194px}.star{width:43px;height:43px}.sound{padding:9px 10px}}
+@media(max-height:690px) and (min-width:691px){.shell{padding-top:10px;padding-bottom:10px}.scene{min-height:440px;padding:30px 45px}.grid{min-height:390px}.final{min-height:440px}.mast{padding-bottom:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.particle{display:none}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true" id="sky"></div>
+<div class="shell">
+<header class="mast"><div class="wordmark">от Креветки <span>✦</span></div><button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Включить песню Влечение — CUPSIZE" title="Влечение — CUPSIZE"><span class="sound-icon" id="sound-icon" aria-hidden="true">♫</span><span id="sound-label">Влечение · CUPSIZE</span></button></header>
+<main class="frame" id="card">
+<section class="scene" id="scene-0" aria-labelledby="title-0">
+<div class="grid"><div class="copy"><p class="eyebrow">С днём рождения</p><h1 id="title-0" tabindex="-1">Дурик, сегодня <span class="accent">твой день!</span></h1><p class="lead">Обычного поздравления показалось мало. Поэтому сегодня для тебя — кое-что чуть особенное.</p><button type="button" class="btn" data-next>Открыть с музыкой <span aria-hidden="true">→</span></button></div><div class="art moon-scene" aria-hidden="true"><div class="moon"><span class="moon-heart">✦</span></div><span class="orbit-spark o1">✦</span><span class="orbit-spark o2">✧</span><span class="orbit-spark o3">✦</span></div></div>
+</section>
+<section class="scene" id="scene-1" aria-labelledby="title-1" hidden>
+<div class="grid"><div class="copy"><p class="eyebrow">От Креветки</p><h2 id="title-1" tabindex="-1">Пара <span class="accent">тёплых слов.</span></h2><div id="letter-prompt" class="letter-prompt"><p class="lead">Загляни в конверт.</p><button type="button" class="btn" id="open-letter">Открыть письмо <span aria-hidden="true">✦</span></button></div><div class="letter-text" id="letter-text" aria-live="polite"><p><strong data-recipient>Дурик</strong>, с днём рождения!</p><p id="letter-body">Пусть у тебя будет больше дней, от которых тепло на душе, людей, с которыми хочется смеяться, и моментов, которые захочется запомнить.</p><p id="letter-extra">Не забывай, что ты классная. Мечтай, бери от жизни своё и оставайся собой. С днюхой, Дурик!</p><button type="button" class="btn" data-next>Дальше <span aria-hidden="true">→</span></button></div></div><div class="art envelope-art" id="envelope-art"><button class="envelope-button" id="envelope" type="button" aria-label="Открыть конверт"><span class="envelope"><span class="letter-slip">Дурику ♡</span><span class="flap"></span><span class="pocket"></span><span class="seal">♡</span></span></button></div></div>
+</section>
+<section class="scene" id="scene-2" aria-labelledby="title-2" hidden>
+<div class="grid"><div class="copy"><p class="eyebrow">Твоё созвездие</p><h2 id="title-2" tabindex="-1">Пять <span class="accent">пожеланий.</span></h2><p id="star-instruction" class="lead">Зажги звёзды и прочитай, что внутри.</p><p id="star-message" class="star-message" aria-live="polite">Зажги первую звезду ✦</p><div class="counter"><span id="star-count">0 из 5 звёзд</span><span class="meter" aria-hidden="true"><span id="meter"></span></span></div><button type="button" class="btn" data-next id="star-next" disabled>Дальше <span aria-hidden="true">→</span></button></div><div class="art"><div class="constellation" id="constellation" aria-label="Созвездие из пяти звёзд"><button type="button" class="star" style="left:48%;top:13%;animation-delay:-.2s" aria-label="Звезда 1">✦</button><button type="button" class="star" style="left:80%;top:39%;animation-delay:-1s" aria-label="Звезда 2">✧</button><button type="button" class="star" style="left:69%;top:82%;animation-delay:-.5s" aria-label="Звезда 3">✦</button><button type="button" class="star" style="left:21%;top:75%;animation-delay:-1.5s" aria-label="Звезда 4">✧</button><button type="button" class="star" style="left:15%;top:34%;animation-delay:-2s" aria-label="Звезда 5">✦</button></div></div></div>
+</section>
+<section class="scene" id="scene-3" aria-labelledby="title-3" hidden>
+<div class="grid"><div class="copy"><p class="eyebrow">Загадай желание</p><h2 id="title-3" tabindex="-1">Пусть мечты <span class="accent">сбываются.</span></h2><p class="lead" id="cake-instruction">Загадай что-нибудь важное. А потом задуй свечи.</p><p class="cake-caption" id="cake-caption" aria-live="polite">Нажми на свечи или на кнопку ниже.</p><button type="button" class="btn" id="blow">Задуть свечи <span aria-hidden="true">✧</span></button><button type="button" class="btn" id="cake-next" data-next hidden>К финалу <span aria-hidden="true">→</span></button></div><div class="art cake-art"><div class="cake" id="cake"><div class="cake-glow"></div><div class="cake-plate"></div><div class="cake-base"></div><div class="cake-top"></div><i class="drip" style="left:10%"></i><i class="drip" style="left:29%"></i><i class="drip" style="left:46%"></i><i class="drip" style="left:67%"></i><i class="drip" style="left:83%"></i><div class="cake-heart" aria-hidden="true">✦ ✦ ✦</div><div class="candles"><button type="button" class="candle" aria-label="Задуть свечу 1"><span class="wick"></span><span class="flame"></span></button><button type="button" class="candle" aria-label="Задуть свечу 2"><span class="wick"></span><span class="flame"></span></button><button type="button" class="candle" aria-label="Задуть свечу 3"><span class="wick"></span><span class="flame"></span></button><button type="button" class="candle" aria-label="Задуть свечу 4"><span class="wick"></span><span class="flame"></span></button><button type="button" class="candle" aria-label="Задуть свечу 5"><span class="wick"></span><span class="flame"></span></button></div></div></div></div>
+</section>
+<section class="scene final" id="scene-4" aria-labelledby="title-4" hidden>
+<div class="final-inner"><div class="final-icon" aria-hidden="true">✦</div><h2 id="title-4" tabindex="-1">С днём рождения,<br><span class="accent" data-recipient>Дурик</span>!</h2><p class="lead" id="final-message">Пусть этот год будет для тебя особенно хорошим. Улыбайся чаще, не грусти по пустякам и сегодня обязательно отдохни как следует.</p><p class="signature" id="signature">От Креветки ♡</p><div class="final-actions"><button type="button" class="btn" id="hug">Запустить салют <span aria-hidden="true">✦</span></button><button type="button" class="quiet" id="restart">Пройти ещё раз</button></div></div>
+</section>
+</main>
+<nav class="nav" aria-label="Навигация по открытке"><button type="button" class="back" id="back" disabled>← Назад</button><div class="stepper" aria-hidden="true"><i class="current"></i><i></i><i></i><i></i><i></i></div><span id="progress" class="sr-only" aria-live="polite">Сцена 1 из 5</span><span aria-hidden="true" style="width:46px"></span></nav>
+</div>
+<div class="toast" role="status" id="toast"></div>
+<audio id="song" src="влечение - CUPSIZE.mp3" preload="none" loop></audio>
+<script>
+/* ПЕРСОНАЛИЗАЦИЯ: меняйте текст внутри кавычек. */
+const GIFT = {
+  recipient: "Дурик",
+  signature: "От Креветки ♡",
+  letter: [
+    "Пусть у тебя будет больше дней, от которых тепло на душе, людей, с которыми хочется смеяться, и моментов, которые захочется запомнить.",
+    "Не забывай, что ты классная. Мечтай, бери от жизни своё и оставайся собой. С днюхой, Дурик!"
+  ],
+  wishes: [
+    "Чтобы сбывались даже самые безумные мечты.",
+    "Чтобы рядом всегда были свои люди.",
+    "Чтобы поводов улыбаться было больше.",
+    "Чтобы каждый день находилось что-то хорошее.",
+    "И чтобы на всё это хватало денег и сил!"
+  ],
+  final: "Пусть этот год будет для тебя особенно хорошим. Улыбайся чаще, не грусти по пустякам и сегодня обязательно отдохни как следует."
+};
+(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const scenes=[...document.querySelectorAll(".scene")],stars=[...document.querySelectorAll(".star")],candles=[...document.querySelectorAll(".candle")];
+let stage=0,opened=false,cakeComplete=false,blowing=false,cakeEpoch=0,found=new Set(),toastTimer;
+const recipient=GIFT.recipient;
+const capitalized=recipient.charAt(0).toUpperCase()+recipient.slice(1);
+document.title="С днём рождения, "+recipient+" ✦";
+document.querySelectorAll("[data-recipient]").forEach((el,i)=>el.textContent=i===0?capitalized:recipient);
+$("letter-body").textContent=GIFT.letter[0];$("letter-extra").textContent=GIFT.letter[1];$("signature").textContent=GIFT.signature;$("final-message").textContent=GIFT.final;
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+for(let i=0;i<74;i++){
+  const s=document.createElement("i");s.className="speck";
+  s.style.cssText="left:"+Math.random()*100+"%;top:"+Math.random()*100+"%;--s:"+(Math.random()*2+1)+"px;--o:"+(Math.random()*.5+.2)+";--d:"+(Math.random()*4+2)+"s;animation-delay:-"+Math.random()*5+"s";
+  $("sky").append(s);
+}
+function navigate(n){
+  if(n<0||n>=scenes.length)return;
+  stage=n;scenes.forEach((s,i)=>s.hidden=i!==n);$("back").disabled=n===0;
+  document.querySelectorAll(".stepper i").forEach((s,i)=>s.className=i===n?"current":i<n?"done":"");
+  $("progress").textContent="Сцена "+(n+1)+" из "+scenes.length;
+  $("title-"+n).focus({preventScroll:true});window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+  if(n===2)requestAnimationFrame(drawLines);
+  if(n===4)burst(40,window.innerWidth/2,window.innerHeight/2);
+}
+document.querySelectorAll("[data-next]").forEach(b=>b.addEventListener("click",()=>navigate(stage+1)));
+$("back").addEventListener("click",()=>navigate(stage-1));
+function openLetter(){
+  if(opened)return;opened=true;$("envelope-art").classList.add("open");$("envelope").disabled=true;
+  $("letter-prompt").hidden=true;$("letter-text").classList.add("show");
+  $("letter-text").querySelector("button").focus({preventScroll:true});
+}
+$("open-letter").addEventListener("click",openLetter);$("envelope").addEventListener("click",openLetter);
+const edges=[[0,1],[1,2],[2,3],[3,4],[4,0]];
+function drawLines(){
+  const container=$("constellation");container.querySelectorAll(".connection").forEach(e=>e.remove());
+  const rect=container.getBoundingClientRect();if(rect.width===0)return;
+  for(const [a,b] of edges){
+    const r1=stars[a].getBoundingClientRect(),r2=stars[b].getBoundingClientRect();
+    const x1=r1.left+r1.width/2-rect.left,y1=r1.top+r1.height/2-rect.top,x2=r2.left+r2.width/2-rect.left,y2=r2.top+r2.height/2-rect.top;
+    const line=document.createElement("i");line.className="connection"+(found.has(a)&&found.has(b)?" visible":"");
+    line.style.cssText="left:"+x1+"px;top:"+y1+"px;width:"+Math.hypot(x2-x1,y2-y1)+"px;transform:rotate("+Math.atan2(y2-y1,x2-x1)+"rad)";
+    container.prepend(line);
+  }
+}
+window.addEventListener("resize",()=>{if(stage===2)drawLines();});
+stars.forEach((star,i)=>{
+  star.setAttribute("aria-pressed","false");
+  star.addEventListener("click",()=>{
+    const first=!found.has(i);found.add(i);star.classList.add("found");star.setAttribute("aria-pressed","true");
+    $("star-message").textContent=GIFT.wishes[i];$("star-count").textContent=found.size+" из 5 звёзд";$("meter").style.width=(found.size/5*100)+"%";drawLines();
+    if(first){const r=star.getBoundingClientRect();burst(8,r.left+r.width/2,r.top+r.height/2,false);}
+    if(found.size===5){$("star-next").disabled=false;$("star-instruction").textContent="Пусть всё это сбудется!";}
+  });
+});
+function extinguish(c){
+  if(c.classList.contains("out"))return;c.classList.add("out");c.disabled=true;
+  const left=candles.filter(x=>!x.classList.contains("out")).length;
+  if(left){$("cake-caption").textContent="Осталось свечей: "+left;}else finishCake();
+}
+function finishCake(){
+  if(cakeComplete)return;cakeComplete=true;blowing=false;
+  $("cake").classList.add("out");$("blow").hidden=true;$("cake-next").hidden=false;
+  $("cake-caption").textContent="Желание загадано. Пусть оно сбудется! ✦";
+  $("cake-instruction").textContent="Вот и всё. Пусть желание сбудется!";
+  if(stage===3){const r=$("cake").getBoundingClientRect();burst(52,r.left+r.width/2,r.top+r.height/2);}
+}
+candles.forEach(c=>c.addEventListener("click",()=>extinguish(c)));
+$("blow").addEventListener("click",()=>{
+  if(blowing||cakeComplete)return;blowing=true;$("blow").disabled=true;const epoch=cakeEpoch;
+  candles.filter(c=>!c.classList.contains("out")).forEach((c,i)=>setTimeout(()=>{if(epoch===cakeEpoch)extinguish(c)},reduced?0:90*i));
+});
+$("hug").addEventListener("click",()=>{
+  const r=$("hug").getBoundingClientRect();burst(62,r.left+r.width/2,r.top+r.height/2,true);toast("Ура! С днём рождения, Дурик!");
+});
+function toast(message){
+  $("toast").textContent=message;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2450);
+}
+$("restart").addEventListener("click",()=>{
+  cakeEpoch++;opened=false;cakeComplete=false;blowing=false;found.clear();
+  $("envelope-art").classList.remove("open");$("envelope").disabled=false;$("letter-prompt").hidden=false;$("letter-text").classList.remove("show");
+  stars.forEach(s=>{s.classList.remove("found");s.setAttribute("aria-pressed","false");});
+  $("star-count").textContent="0 из 5 звёзд";$("meter").style.width="0%";$("star-next").disabled=true;
+  $("star-instruction").textContent="Зажги звёзды и прочитай, что внутри.";$("star-message").textContent="Зажги первую звезду ✦";
+  candles.forEach(c=>{c.classList.remove("out");c.disabled=false});$("cake").classList.remove("out");$("blow").disabled=false;$("blow").hidden=false;$("cake-next").hidden=true;
+  $("cake-instruction").textContent="Загадай что-нибудь важное. А потом задуй свечи.";
+  $("cake-caption").textContent="Нажми на свечи или на кнопку ниже.";navigate(0);
+});
+function burst(count,x,y,hearts=true){
+  if(reduced)return;
+  const symbols=hearts?["✦","✧","✺","·","♡"]:["✦","✧","·"],palette=["#ffe0b5","#f2a8bd","#fff0d5","#cf91ba"];
+  for(let i=0;i<count;i++){
+    const p=document.createElement("span");p.className="particle";p.setAttribute("aria-hidden","true");p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    const angle=Math.random()*Math.PI*2,radius=35+Math.random()*Math.min(310,window.innerWidth*.6),dur=1.1+Math.random()*.9;
+    p.style.cssText="--left:"+x+"px;--top:"+y+"px;--x:"+Math.cos(angle)*radius+"px;--y:"+(Math.sin(angle)*radius-40)+"px;--r:"+(Math.random()*240-120)+"deg;--s:"+(10+Math.random()*22)+"px;--dur:"+dur+"s;--color:"+palette[Math.floor(Math.random()*palette.length)];
+    document.body.append(p);setTimeout(()=>p.remove(),dur*1000+80);
+  }
+}
+/* Soundtrack: playback starts after a user gesture and remains across scenes. */
+const song=$("song"), sound=$("sound");
+let soundChoice=false, loadingSong=false;
+song.volume=.65;
+function updateSound(){
+  const playing=!song.paused;
+  sound.setAttribute("aria-pressed",String(playing));
+  sound.setAttribute("aria-label",(playing?"Приостановить":"Включить")+" песню Влечение — CUPSIZE");
+  $("sound-icon").textContent=playing?"Ⅱ":"♫";
+}
+async function playSong(){
+  if(loadingSong||!song.paused)return;
+  loadingSong=true;
+  try{await song.play();}
+  catch{toast("Для музыки нужен MP3 рядом с открыткой.");}
+  finally{loadingSong=false;updateSound();}
+}
+song.addEventListener("playing",updateSound);
+song.addEventListener("pause",updateSound);
+sound.addEventListener("click",()=>{
+  soundChoice=true;
+  if(song.paused)void playSong();else song.pause();
+});
+document.querySelector("#scene-0 [data-next]").addEventListener("click",()=>{
+  if(!soundChoice){soundChoice=true;void playSong();}
+});
+})();
+</script>
+</body>
+</html>
